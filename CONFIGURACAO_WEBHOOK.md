@@ -58,6 +58,7 @@ Esta etapa tem duas funções: disparar o webhook de "tocando" e marcar a chamad
     exten => s,1,NoOp(Chamada de entrada recebida, acionando webhook e marcando CDR.)
     exten => s,n,Set(CDR(userfield)=INBOUND)
     exten => s,n,Macro(webhook,ENTRADA)
+    ;exten => s,n,Goto(from-internal,${EXTEN},1) ; Altere "from-internal" e "${EXTEN}" para o destino real da sua rota (ex: um ramal, URA, etc.)
     exten => s,n,Goto(ivr-2,s,1) ; !!! SUBSTITUA PELO SEU DESTINO REAL (URA, Ramal, Fila, etc.) !!!
     ```
 
